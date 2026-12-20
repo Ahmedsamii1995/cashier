@@ -20,7 +20,7 @@ body{-webkit-text-size-adjust:100%;}
 .panel{background:#ffffff;border-radius:12px;padding:12px 14px 10px 14px;}
 .phead{font-size:20px;font-weight:bold;color:#0f172a;padding-bottom:8px;border-bottom:2px solid #e5e7eb;}
 .ordtag{float:left;font-size:16px;font-weight:bold;color:#0f766e;background:#ccfbf1;padding:2px 10px;border-radius:14px;}
-.ordwrap{max-height:336px;overflow-y:auto;overflow-x:hidden;}
+.ordwrap{height:300px;overflow-y:auto;overflow-x:hidden;}
 table.ord{width:100%;border-collapse:collapse;}
 table.ord th{font-size:14px;color:#64748b;font-weight:normal;text-align:right;padding:6px 4px;border-bottom:1px solid #e5e7eb;}
 table.ord td{padding:6px 4px;border-bottom:1px solid #f1f5f9;font-size:19px;vertical-align:middle;}
@@ -54,6 +54,7 @@ td.odel{width:46px;text-align:left;}
 .tile:active{background:#d1fae5;border-color:#10b981;}
 .pname{font-size:20px;font-weight:bold;line-height:1.25;color:#16202f;}
 .pprice{font-size:23px;font-weight:bold;color:#0f766e;margin-top:7px;}
+@media (max-width:900px){.colOrder,.colProd{display:block;width:100%;padding:8px;}.ordwrap{height:auto;max-height:240px;}}
 </style>
 </head>
 <body>
