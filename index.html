@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>كاشير تجريبي</title>
+<style>
+html,body{margin:0;padding:0;background:#eef1f5;color:#16202f;font-family:Tahoma,Arial,"Segoe UI",sans-serif;}
+body{-webkit-text-size-adjust:100%;}
+#top{height:62px;background:#111827;color:#ffffff;line-height:62px;}
+.topbar{width:100%;border-collapse:collapse;table-layout:fixed;}
+.topbar td{vertical-align:middle;}
+.tl{text-align:right;padding:0 16px;}
+.tr{text-align:left;padding:0 16px;font-size:17px;color:#cbd5e1;}
+.brand{font-size:26px;font-weight:bold;letter-spacing:0;}
+.badge{display:inline-block;font-size:14px;background:#f59e0b;color:#1f2937;padding:3px 10px;border-radius:20px;margin-right:10px;line-height:20px;font-weight:bold;}
+.layout{width:100%;border-collapse:collapse;table-layout:fixed;}
+.colOrder{width:40%;vertical-align:top;padding:12px;}
+.colProd{width:60%;vertical-align:top;padding:12px 0 12px 12px;}
+.panel{background:#ffffff;border-radius:12px;padding:12px 14px 10px 14px;}
+.phead{font-size:20px;font-weight:bold;color:#0f172a;padding-bottom:8px;border-bottom:2px solid #e5e7eb;}
+.ordtag{float:left;font-size:16px;font-weight:bold;color:#0f766e;background:#ccfbf1;padding:2px 10px;border-radius:14px;}
+.ordwrap{max-height:352px;overflow-y:auto;overflow-x:hidden;}
+table.ord{width:100%;border-collapse:collapse;}
+table.ord th{font-size:14px;color:#64748b;font-weight:normal;text-align:right;padding:6px 4px;border-bottom:1px solid #e5e7eb;}
+table.ord td{padding:6px 4px;border-bottom:1px solid #f1f5f9;font-size:19px;vertical-align:middle;}
+td.oname{font-weight:bold;}
+td.oqty{white-space:nowrap;width:150px;}
+td.oline{width:70px;color:#0f766e;font-weight:bold;}
+td.odel{width:46px;text-align:left;}
+.qbtn{width:46px;height:46px;font-size:24px;font-weight:bold;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:8px;margin:0 3px;line-height:1;}
+.qnum{display:inline-block;min-width:26px;text-align:center;font-size:20px;font-weight:bold;}
+.delbtn{width:44px;height:44px;font-size:22px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:8px;line-height:1;}
+.empty{text-align:center;color:#94a3b8;font-size:18px;padding:40px 0;}
+.totrow{margin-top:10px;border-top:2px solid #e5e7eb;padding-top:8px;}
+.totrow table{width:100%;border-collapse:collapse;}
+.totlbl{font-size:20px;color:#475569;text-align:right;}
+.totval{font-size:46px;font-weight:bold;color:#0f172a;text-align:left;line-height:1.05;}
+.cur{font-size:20px;color:#64748b;font-weight:normal;}
+.actrow{margin-top:6px;}
+.go{display:block;width:100%;height:82px;font-size:30px;font-weight:bold;background:#16a34a;color:#ffffff;border:0;border-radius:12px;font-family:inherit;}
+.go:active{background:#15803d;}
+.go[disabled]{background:#94a3b8;}
+.clr{display:block;width:100%;height:54px;font-size:20px;background:#e5e7eb;color:#334155;border:0;border-radius:10px;margin-top:8px;font-family:inherit;}
+.msg{min-height:32px;font-size:19px;text-align:center;margin-top:8px;font-weight:bold;color:#64748b;}
+.msg.wait{color:#b45309;}
+.msg.ok{color:#15803d;}
+.msg.err{color:#b91c1c;}
+.foot{font-size:13px;color:#94a3b8;text-align:center;margin-top:6px;line-height:1.4;}
+.phead2{font-size:20px;font-weight:bold;color:#0f172a;padding:0 4px 8px 4px;}
+.grid{width:100%;border-collapse:collapse;table-layout:fixed;}
+.grid td{width:33.33%;padding:6px;vertical-align:top;}
+.tile{border:1px solid #d7dee8;background:#ffffff;border-radius:12px;padding:16px 8px;text-align:center;height:118px;-webkit-user-select:none;user-select:none;}
+.tile:active{background:#d1fae5;border-color:#10b981;}
+.pname{font-size:21px;font-weight:bold;line-height:1.3;color:#16202f;}
+.pprice{font-size:25px;font-weight:bold;color:#0f766e;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div id="top">
+  <table class="topbar"><tr>
+    <td class="tl"><span class="brand">كاشير</span> <span class="badge">نسخة تجريبية</span></td>
+    <td class="tr"><span id="clock">--:--</span> &nbsp;|&nbsp; <span id="tdate"></span></td>
+  </tr></table>
+</div>
+
+<table class="layout"><tr>
+  <td class="colOrder">
+    <div class="panel">
+      <div class="phead">الطلب الحالي <span class="ordtag" id="ordTag">جديد</span></div>
+      <div class="ordwrap">
+        <table class="ord">
+          <thead><tr><th>المنتج</th><th>الكمية</th><th>السعر</th><th></th></tr></thead>
+          <tbody id="ordBody"></tbody>
+        </table>
+        <div class="empty" id="emptyMsg">اضغط على أي منتج لإضافته للطلب</div>
+      </div>
+      <div class="totrow">
+        <table><tr>
+          <td class="totlbl">الإجمالي</td>
+          <td class="totval"><span id="totalTxt">0</span> <span class="cur">ج.م</span></td>
+        </tr></table>
+      </div>
+      <div class="actrow">
+        <button class="go" id="btnGo" onclick="confirmOrder()">تأكيد الطلب</button>
+        <button class="clr" onclick="clearOrder()">مسح الطلب</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="foot">نسخة تجريبية: المنتجات والأسعار وهمية، والطلب يُحفظ في شيت جوجل تجريبي.</div>
+    </div>
+  </td>
+  <td class="colProd">
+    <div class="phead2">المنتجات</div>
+    <table class="grid"><tbody id="gridBody"></tbody></table>
+  </td>
+</tr></table>
+
+<script type="text/javascript">
+var HOOK = 'https://n8n.3wda.cloud/webhook/cashier-demo';
+
+var PRODUCTS = [
+  { n: 'قهوة تركي', p: 25 },
+  { n: 'قهوة سادة', p: 30 },
+  { n: 'نسكافيه باللبن', p: 35 },
+  { n: 'شاي', p: 15 },
+  { n: 'شاي بالنعناع', p: 20 },
+  { n: 'عصير مانجو', p: 45 },
+  { n: 'عصير برتقال', p: 40 },
+  { n: 'مياه معدنية', p: 10 },
+  { n: 'كولا', p: 20 },
+  { n: 'كرواسون', p: 35 },
+  { n: 'كيكة شوكولاتة', p: 55 },
+  { n: 'ساندوتش جبنة', p: 40 }
+];
+
+var order = [];
+var orderNo = '';
+var busy = false;
+var msgTimer = null;
+
+function el(id) { return document.getElementById(id); }
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function money(v) {
+  v = Math.round(v * 100) / 100;
+  var s = String(v);
+  if (s.indexOf('.') >= 0) {
+    var parts = s.split('.');
+    s = parts[0] + '.' + (parts[1] + '00').substring(0, 2);
+  }
+  return s;
+}
+
+function stamp() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+         ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function tickClock() {
+  var d = new Date();
+  el('clock').innerHTML = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  el('tdate').innerHTML = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function nextNo() {
+  var n = 0;
+  try { n = parseInt(localStorage.getItem('cashier_seq') || '0', 10) || 0; } catch (e) { n = 0; }
+  n = n + 1;
+  try { localStorage.setItem('cashier_seq', String(n)); } catch (e) {}
+  var s = String(n);
+  while (s.length < 4) { s = '0' + s; }
+  return 'A-' + s;
+}
+
+function findLine(pi) {
+  for (var i = 0; i < order.length; i++) {
+    if (order[i].i === pi) { return i; }
+  }
+  return -1;
+}
+
+function addItem(pi) {
+  if (busy) { return; }
+  if (!orderNo) { orderNo = nextNo(); }
+  var k = findLine(pi);
+  if (k >= 0) {
+    order[k].q = order[k].q + 1;
+  } else {
+    order.push({ i: pi, q: 1 });
+  }
+  setMsg('', '');
+  render();
+}
+
+function inc(pi) {
+  if (busy) { return; }
+  var k = findLine(pi);
+  if (k >= 0) { order[k].q = order[k].q + 1; render(); }
+}
+
+function dec(pi) {
+  if (busy) { return; }
+  var k = findLine(pi);
+  if (k < 0) { return; }
+  order[k].q = order[k].q - 1;
+  if (order[k].q <= 0) { order.splice(k, 1); }
+  if (order.length === 0) { orderNo = ''; }
+  render();
+}
+
+function removeItem(pi) {
+  if (busy) { return; }
+  var k = findLine(pi);
+  if (k >= 0) { order.splice(k, 1); }
+  if (order.length === 0) { orderNo = ''; }
+  render();
+}
+
+function qtyTotal() {
+  var t = 0;
+  for (var i = 0; i < order.length; i++) { t = t + order[i].q; }
+  return t;
+}
+
+function grandTotal() {
+  var t = 0;
+  for (var i = 0; i < order.length; i++) { t = t + order[i].q * PRODUCTS[order[i].i].p; }
+  return t;
+}
+
+function itemsText() {
+  var out = [];
+  for (var i = 0; i < order.length; i++) {
+    var it = order[i];
+    var p = PRODUCTS[it.i];
+    out.push(p.n + ' ×' + it.q + ' = ' + money(p.p * it.q));
+  }
+  return out.join(' | ');
+}
+
+function render() {
+  var body = el('ordBody');
+  var html = '';
+  for (var i = 0; i < order.length; i++) {
+    var it = order[i];
+    var p = PRODUCTS[it.i];
+    html += '<tr>' +
+      '<td class="oname">' + p.n + '</td>' +
+      '<td class="oqty">' +
+        '<button class="qbtn" onclick="dec(' + it.i + ')">-</button>' +
+        '<span class="qnum">' + it.q + '</span>' +
+        '<button class="qbtn" onclick="inc(' + it.i + ')">+</button>' +
+      '</td>' +
+      '<td class="oline">' + money(p.p * it.q) + '</td>' +
+      '<td class="odel"><button class="delbtn" onclick="removeItem(' + it.i + ')">×</button></td>' +
+      '</tr>';
+  }
+  body.innerHTML = html;
+  el('emptyMsg').style.display = (order.length === 0) ? 'block' : 'none';
+  el('totalTxt').innerHTML = money(grandTotal());
+  el('ordTag').innerHTML = orderNo ? orderNo : 'جديد';
+}
+
+function renderGrid() {
+  var html = '';
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (i % 3 === 0) { html += '<tr>'; }
+    html += '<td onclick="addItem(' + i + ')">' +
+      '<div class="tile">' +
+        '<div class="pname">' + PRODUCTS[i].n + '</div>' +
+        '<div class="pprice">' + money(PRODUCTS[i].p) + ' ج.م</div>' +
+      '</div></td>';
+    if (i % 3 === 2) { html += '</tr>'; }
+  }
+  el('gridBody').innerHTML = html;
+}
+
+function setMsg(text, cls) {
+  var m = el('msg');
+  m.innerHTML = text;
+  m.className = 'msg' + (cls ? ' ' + cls : '');
+  if (msgTimer) { clearTimeout(msgTimer); msgTimer = null; }
+}
+
+function setBusy(b) {
+  busy = b;
+  var g = el('btnGo');
+  if (b) { g.disabled = true; g.innerHTML = 'جارٍ الحفظ...'; }
+  else { g.disabled = false; g.innerHTML = 'تأكيد الطلب'; }
+}
+
+function clearOrder() {
+  if (busy) { return; }
+  order = [];
+  orderNo = '';
+  setMsg('', '');
+  render();
+}
+
+function sendOk(savedNo) {
+  setBusy(false);
+  setMsg('تم حفظ الطلب ' + savedNo + ' ✓', 'ok');
+  order = [];
+  orderNo = '';
+  render();
+  msgTimer = setTimeout(function () { setMsg('', ''); }, 6000);
+}
+
+function sendFail() {
+  setBusy(false);
+  setMsg('الطلب لم يتأكد — راجع الإنترنت وحاول تاني. الطلب لسه على الشاشة.', 'err');
+}
+
+function confirmOrder() {
+  if (busy) { return; }
+  if (order.length === 0) {
+    setMsg('الطلب فاضي', 'err');
+    msgTimer = setTimeout(function () { setMsg('', ''); }, 2500);
+    return;
+  }
+  var savedNo = orderNo;
+  var payload = {
+    order_no: orderNo,
+    date_time: stamp(),
+    items: itemsText(),
+    qty_total: qtyTotal(),
+    total: grandTotal()
+  };
+  setBusy(true);
+  setMsg('جارٍ حفظ الطلب...', 'wait');
+
+  var cb = 'cb' + (new Date().getTime()) + Math.floor(Math.random() * 1000);
+  var done = false;
+  var timer = null;
+  var script = null;
+
+  function finish(ok) {
+    if (done) { return; }
+    done = true;
+    if (timer) { clearTimeout(timer); }
+    try { delete window[cb]; } catch (e) { window[cb] = null; }
+    if (script && script.parentNode) { script.parentNode.removeChild(script); }
+    if (ok) { sendOk(savedNo); } else { sendFail(); }
+  }
+
+  window[cb] = function (res) {
+    finish(!!(res && res.ok));
+  };
+
+  var url = HOOK + '?cb=' + cb + '&t=' + (new Date().getTime()) +
+            '&d=' + encodeURIComponent(JSON.stringify(payload));
+
+  script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = url;
+  script.onerror = function () { finish(false); };
+  document.body.appendChild(script);
+
+  timer = setTimeout(function () { finish(false); }, 30000);
+}
+
+renderGrid();
+render();
+tickClock();
+setInterval(tickClock, 20000);
+</script>
+</body>
+</html>
