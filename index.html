@@ -66,6 +66,8 @@ td.odel{width:46px;text-align:left;}
   </tr></table>
 </div>
 
+<div id="lock" style="background:#fef3c7;border-bottom:1px solid #fcd34d;color:#92400e;font-size:15px;font-weight:bold;text-align:center;padding:9px 12px;line-height:1.6">🔒 النسخة التجريبية مقفولة: الحفظ على الشيت متوقف — أي طلب بتأكيده مش بيتسجل ومش بيتبعت.</div>
+
 <table class="layout"><tr>
   <td class="colOrder">
     <div class="panel">
@@ -88,7 +90,7 @@ td.odel{width:46px;text-align:left;}
         <button class="clr" onclick="clearOrder()">مسح الطلب</button>
       </div>
       <div class="msg" id="msg"></div>
-      <div class="foot">نسخة تجريبية: المنتجات والأسعار وهمية، والطلب يُحفظ في شيت جوجل تجريبي.</div>
+      <div class="foot">نسخة تجريبية مقفولة: المنتجات والأسعار وهمية، ومفيش أي طلب بيتسجل أو بيتبعت لأي شيت.</div>
     </div>
   </td>
   <td class="colProd">
@@ -99,6 +101,7 @@ td.odel{width:46px;text-align:left;}
 
 <script type="text/javascript">
 var HOOK = 'https://n8n.3wda.cloud/webhook/cashier-demo';
+var LOCKED = true; /* النسخة التجريبية مقفولة: مفيش أي إرسال ومفيش أي كتابة على الشيت */
 
 var PRODUCTS = [
   { n: 'قهوة تركي', p: 25 },
@@ -303,6 +306,11 @@ function confirmOrder() {
   if (order.length === 0) {
     setMsg('الطلب فاضي', 'err');
     msgTimer = setTimeout(function () { setMsg('', ''); }, 2500);
+    return;
+  }
+  if (LOCKED) {
+    setMsg('النسخة التجريبية مقفولة — الطلب مش بيتسجل ومش بيتبعت. مفيش أي كتابة على الشيت.', 'err');
+    msgTimer = setTimeout(function () { setMsg('', ''); }, 9000);
     return;
   }
   var savedNo = orderNo;
